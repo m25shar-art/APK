@@ -18,6 +18,8 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: gradle --no-daemon assembleDebug
+        env:
+          ANYMODEL_API_KEY: ${{ github.event.repository.private && secrets.ANYMODEL_API_KEY || '' }}
       - uses: actions/upload-artifact@v4
         with:
           name: Terra-Study
